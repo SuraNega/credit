@@ -78,7 +78,12 @@
     "activate": "እገዳ አንሳ",
     "confirmDelete": "ይህን ደንበኛ በእርግጥ መሰረዝ ይፈልጋሉ? መዝገባቸው በሙሉ ይሰረዛል።",
     "noCustomersFound": "ምንም የተገኘ ደንበኛ የለም።",
-    "emptyState": "እስካሁን ምንም ደንበኛ የለም። የመጀመሪያ ብድር በመመዝገብ ይጀምሩ።"
+    "emptyState": "እስካሁን ምንም ደንበኛ የለም። የመጀመሪያ ብድር በመመዝገብ ይጀምሩ።",
+    "editCustomer": "ደንበኛ አስተካክል",
+    "addCustomer": "ደንበኛ ጨምር",
+    "preferredLanguage": "ተመራጭ ቋንቋ",
+    "notes": "ማስታወሻ",
+    "blacklistReason": "የእገዳ ምክንያት"
   },
   "customerDetail": {
     "back": "ወደ መዝገብ ተመለስ",
@@ -119,7 +124,8 @@
     "remaining": "ቀሪ",
     "paid": "የተከፈለ",
     "unpaid": "ያልተከፈለ",
-    "partial": "በከፊል"
+    "partial": "በከፊል",
+    "status": "ሁኔታ"
   },
   "payments": {
     "modalTitle": "የጥሬ ገንዘብ ክፍያ መቀበያ",

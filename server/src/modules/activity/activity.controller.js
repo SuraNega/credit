@@ -37,7 +37,7 @@ export async function getDashboardSummary(req, res, next) {
 
 export async function getTopDebtors(req, res, next) {
   try {
-    const limit = clampInt(req.query.limit, 10, 1, 50);
+    const limit = clampInt(req.query.limit, 10, 1, 100);
     const debtors = await activityService.getTopDebtors(limit);
     res.json({ success: true, data: debtors });
   } catch (err) {
