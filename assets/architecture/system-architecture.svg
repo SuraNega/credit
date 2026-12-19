@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Credit Tracker: System Architecture</text>
+  <text x="600" y="68" text-anchor="middle" font-size="14" fill="#64748b">React single-page app → Express REST API → PostgreSQL</text>
+
+  <!-- ============ CLIENT ============ -->
+  <rect x="40" y="100" width="340" height="560" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="210" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">Browser: React 19 SPA</text>
+  <text x="210" y="154" text-anchor="middle" font-size="13" fill="#047857">built with Vite</text>
+
+  <rect x="64" y="174" width="292" height="150" rx="10" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="198" font-size="14" font-weight="700" fill="#065f46">Pages</text>
+  <text x="80" y="222" font-size="13" fill="#334155">Login · Debt Ledger (dashboard)</text>
+  <text x="80" y="244" font-size="13" fill="#334155">Customers · Customer Detail</text>
+  <text x="80" y="266" font-size="13" fill="#334155">Activity Log · Settings</text>
+  <text x="80" y="294" font-size="13" fill="#334155">Modals: credit, payment, customer</text>
+  <text x="80" y="314" font-size="13" fill="#334155">Desktop navbar + mobile nav</text>
+
+  <rect x="64" y="340" width="292" height="126" rx="10" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="364" font-size="14" font-weight="700" fill="#065f46">React Context</text>
+  <text x="80" y="388" font-size="13" fill="#334155">Auth: JWT stored in localStorage</text>
+  <text x="80" y="410" font-size="13" fill="#334155">Language: English / Amharic (JSON)</text>
+  <text x="80" y="432" font-size="13" fill="#334155">Theme: dark / light</text>
+  <text x="80" y="454" font-size="13" fill="#334155">Ethiopian phone input + carrier check</text>
+
+  <rect x="64" y="482" width="292" height="80" rx="10" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="80" y="506" font-size="14" font-weight="700" fill="#065f46">API client (fetch)</text>
+  <text x="80" y="530" font-size="13" fill="#334155">Adds "Authorization: Bearer" header</text>
+  <text x="80" y="550" font-size="13" fill="#334155">Logs out automatically on 401</text>
+
+  <text x="210" y="598" text-anchor="middle" font-size="12" fill="#047857">Dev: Vite proxy /api → :5000</text>
+  <text x="210" y="620" text-anchor="middle" font-size="12" fill="#047857">Prod: static build served by Vercel</text>
+
+  <!-- ============ ARROW client -> api ============ -->
+  <line x1="380" y1="380" x2="452" y2="380" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="452" y1="420" x2="380" y2="420" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="416" y="370" text-anchor="middle" font-size="12" fill="#475569">HTTPS</text>
+  <text x="416" y="440" text-anchor="middle" font-size="12" fill="#475569">JSON</text>
+
+  <!-- ============ API ============ -->
+  <rect x="456" y="100" width="420" height="560" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="666" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">Node.js · Express 4 REST API</text>
+  <text x="666" y="154" text-anchor="middle" font-size="13" fill="#1d4ed8">/api/* (local server or Vercel serverless function)</text>
+
+  <rect x="480" y="174" width="372" height="112" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="496" y="198" font-size="14" font-weight="700" fill="#1e3a8a">Middleware pipeline</text>
+  <text x="496" y="222" font-size="13" fill="#334155">Helmet security headers · CORS</text>
+  <text x="496" y="244" font-size="13" fill="#334155">Rate limiting (login + general API)</text>
+  <text x="496" y="266" font-size="13" fill="#334155">JWT auth · Zod validation · id checks</text>
+
+  <text x="496" y="314" font-size="14" font-weight="700" fill="#1e3a8a">Modules (routes → controller → service)</text>
+
+  <rect x="480" y="326" width="180" height="62" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="570" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">auth</text>
+  <text x="570" y="374" text-anchor="middle" font-size="12" fill="#334155">login · profile</text>
+
+  <rect x="672" y="326" width="180" height="62" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="762" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">customers</text>
+  <text x="762" y="374" text-anchor="middle" font-size="12" fill="#334155">CRUD · search · blacklist</text>
+
+  <rect x="480" y="398" width="180" height="62" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="570" y="424" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">credits</text>
+  <text x="570" y="446" text-anchor="middle" font-size="12" fill="#334155">record · edit · status</text>
+
+  <rect x="672" y="398" width="180" height="62" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="762" y="424" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">payments</text>
+  <text x="762" y="446" text-anchor="middle" font-size="12" fill="#334155">record · delete · recalc</text>
+
+  <rect x="480" y="470" width="372" height="62" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="666" y="496" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">activity &amp; dashboard</text>
+  <text x="666" y="518" text-anchor="middle" font-size="12" fill="#334155">audit log · summary totals · top debtors</text>
+
+  <rect x="480" y="548" width="372" height="88" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="496" y="572" font-size="14" font-weight="700" fill="#1e3a8a">Shared</text>
+  <text x="496" y="596" font-size="13" fill="#334155">Activity logger · central error handler</text>
+  <text x="496" y="618" font-size="13" fill="#334155">bcrypt password hashing · pg connection pool</text>
+
+  <!-- ============ ARROW api -> db ============ -->
+  <line x1="876" y1="400" x2="948" y2="400" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="912" y="390" text-anchor="middle" font-size="12" fill="#475569">SQL</text>
+  <text x="912" y="422" text-anchor="middle" font-size="11" fill="#475569">(params)</text>
+
+  <!-- ============ DATABASE ============ -->
+  <rect x="952" y="100" width="208" height="560" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="1056" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#9a3412">PostgreSQL</text>
+  <text x="1056" y="154" text-anchor="middle" font-size="13" fill="#c2410c">5 tables</text>
+
+  <rect x="972" y="176" width="168" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1056" y="204" text-anchor="middle" font-size="14" fill="#7c2d12">users</text>
+  <rect x="972" y="236" width="168" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1056" y="264" text-anchor="middle" font-size="14" fill="#7c2d12">customers</text>
+  <rect x="972" y="296" width="168" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1056" y="324" text-anchor="middle" font-size="14" fill="#7c2d12">credit_transactions</text>
+  <rect x="972" y="356" width="168" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1056" y="384" text-anchor="middle" font-size="14" fill="#7c2d12">payments</text>
+  <rect x="972" y="416" width="168" height="44" rx="8" fill="#ffffff" stroke="#fdba74"/>
+  <text x="1056" y="444" text-anchor="middle" font-size="14" fill="#7c2d12">activity_log</text>
+
+  <text x="1056" y="496" text-anchor="middle" font-size="12" fill="#9a3412">CHECK constraints on</text>
+  <text x="1056" y="514" text-anchor="middle" font-size="12" fill="#9a3412">status and amounts</text>
+  <text x="1056" y="540" text-anchor="middle" font-size="12" fill="#9a3412">Cascading deletes</text>
+  <text x="1056" y="558" text-anchor="middle" font-size="12" fill="#9a3412">from customers</text>
+  <text x="1056" y="584" text-anchor="middle" font-size="12" fill="#9a3412">Balances computed</text>
+  <text x="1056" y="602" text-anchor="middle" font-size="12" fill="#9a3412">with SQL aggregates</text>
+
+  <!-- ============ FOOTER ============ -->
+  <rect x="40" y="684" width="1120" height="52" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="600" y="708" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Deployment (Vercel)</text>
+  <text x="600" y="726" text-anchor="middle" font-size="12" fill="#475569">client/dist served as static files · /api/(.*) rewritten to one serverless function that wraps the same Express app · SPA fallback to index.html</text>
+</svg>
