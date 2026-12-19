@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
 export const loginSchema = z.object({
-  username: z.string().min(1, 'Username is required'),
-  password: z.string().min(1, 'Password is required'),
+  username: z.string().trim().min(1, 'Username is required').max(50),
+  password: z.string().min(1, 'Password is required').max(128),
 });
 
 export const updateProfileSchema = z.object({
-  name: z.string().min(1).max(100).optional(),
-  language: z.string().max(10).optional(),
-  currentPassword: z.string().optional(),
-  newPassword: z.string().min(6, 'Password must be at least 6 characters').optional(),
+  name: z.string().trim().min(1).max(100).optional(),
+  language: z.enum(['am', 'en']).optional(),
+  currentPassword: z.string().max(128).optional(),
+  newPassword: z.string().min(8, 'Password must be at least 8 characters').max(128).optional(),
 }).refine(
   (data) => {
     // If newPassword is provided, currentPassword must also be provided

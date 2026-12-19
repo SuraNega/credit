@@ -111,13 +111,19 @@ export async function updateCredit(creditId, data, userId) {
     values
   );
 
+  // Keep status consistent with payments when the amount changes
+  if (data.amount !== undefined && data.status === undefined) {
+    await recalculateCreditStatus(creditId);
+  }
+
   await logActivity(userId, 'UPDATE_CREDIT', {
     customerId: existing.rows[0].customer_id,
     transactionId: creditId,
     details: `Updated credit #${creditId} for ${existing.rows[0].customer_name}`,
   });
 
-  return result.rows[0];
+  const fresh = await pool.query('SELECT * FROM credit_transactions WHERE id = $1', [creditId]);
+  return fresh.rows[0];
 }
 
 /**

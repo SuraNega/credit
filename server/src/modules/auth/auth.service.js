@@ -4,6 +4,8 @@ import pool from '../../config/db.js';
 import AppError from '../../utils/AppError.js';
 
 const SALT_ROUNDS = 10;
+// Compared against when the username does not exist, so both paths cost one bcrypt check.
+const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', SALT_ROUNDS);
 
 /**
  * Authenticate user and return a JWT token.
@@ -14,14 +16,10 @@ export async function login(username, password) {
     [username]
   );
 
-  if (result.rows.length === 0) {
-    throw new AppError('Invalid username or password.', 401);
-  }
-
   const user = result.rows[0];
-  const isValid = await bcrypt.compare(password, user.password_hash);
+  const isValid = await bcrypt.compare(password, user ? user.password_hash : DUMMY_HASH);
 
-  if (!isValid) {
+  if (!user || !isValid) {
     throw new AppError('Invalid username or password.', 401);
   }
 
@@ -32,7 +30,7 @@ export async function login(username, password) {
   const token = jwt.sign(
     { userId: user.id, username: user.username },
     process.env.JWT_SECRET,
-    { expiresIn: process.env.JWT_EXPIRES_IN || '24h' }
+    { expiresIn: process.env.JWT_EXPIRES_IN || '24h', algorithm: 'HS256' }
   );
 
   return {

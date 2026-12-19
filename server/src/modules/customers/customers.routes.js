@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as customersController from './customers.controller.js';
 import { authenticate } from '../../middleware/auth.js';
+import { validateIdParam } from '../../middleware/validateId.js';
 import { validate } from '../../middleware/validate.js';
 import {
   createCustomerSchema,
@@ -10,6 +11,8 @@ import {
 } from './customers.validation.js';
 
 const router = Router();
+
+router.param('id', validateIdParam);
 
 // All customer routes require authentication
 router.use(authenticate);

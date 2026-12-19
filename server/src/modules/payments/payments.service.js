@@ -52,6 +52,19 @@ export async function createPayment(customerId, data, userId) {
     if (credit.rows[0].customer_id !== customerId) {
       throw new AppError('Credit transaction does not belong to this customer.', 400);
     }
+
+    // Do not allow paying more than what is still owed on this credit
+    const remaining = await pool.query(
+      `SELECT ct.amount - COALESCE(SUM(p.amount_paid), 0) AS remaining
+       FROM credit_transactions ct
+       LEFT JOIN payments p ON p.credit_transaction_id = ct.id
+       WHERE ct.id = $1
+       GROUP BY ct.amount`,
+      [credit_transaction_id]
+    );
+    if (Number(amount_paid) > parseFloat(remaining.rows[0].remaining) + 0.001) {
+      throw new AppError(`Payment exceeds the remaining balance (${remaining.rows[0].remaining} ETB) for this credit.`, 400);
+    }
   }
 
   const result = await pool.query(

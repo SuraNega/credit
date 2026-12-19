@@ -1,10 +1,13 @@
 import { Router } from 'express';
 import * as paymentsController from './payments.controller.js';
 import { authenticate } from '../../middleware/auth.js';
+import { validateIdParam } from '../../middleware/validateId.js';
 import { validate } from '../../middleware/validate.js';
 import { createPaymentSchema } from './payments.validation.js';
 
 const router = Router();
+
+router.param('id', validateIdParam);
 
 router.use(authenticate);
 

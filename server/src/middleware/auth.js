@@ -1,11 +1,12 @@
 import jwt from 'jsonwebtoken';
 import AppError from '../utils/AppError.js';
+import pool from '../config/db.js';
 
 /**
  * JWT authentication middleware.
  * Extracts token from Authorization header, verifies it, and attaches user to req.
  */
-export function authenticate(req, res, next) {
+export async function authenticate(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
 
@@ -14,7 +15,13 @@ export function authenticate(req, res, next) {
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
+
+    // Reject tokens for users that no longer exist (deleted accounts keep no access)
+    const { rows } = await pool.query('SELECT id FROM users WHERE id = $1', [decoded.userId]);
+    if (rows.length === 0) {
+      throw new AppError('Invalid token.', 401);
+    }
 
     // Attach user info to the request
     req.user = {

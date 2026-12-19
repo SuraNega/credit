@@ -33,8 +33,6 @@ async function start() {
     console.log(`📋 Health check: http://localhost:${PORT}/api/health`);
     console.log(`🔑 Login:        POST http://localhost:${PORT}/api/auth/login`);
     console.log('');
-    console.log('   Default credentials: admin / admin123');
-    console.log('');
   });
 }
 
